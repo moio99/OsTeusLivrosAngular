@@ -9,16 +9,18 @@
     grid-area: 1/4/2/5;
   }
 
+  .linha-genero {
+    display: none;
+  }
+
   .genero {
     grid-area: 2/4/3/5;
   }
 }
 
 @media (max-width: 649px) {
-  .genero {
-    margin-top: 5px;
-    border-top: 1px solid grey;
-    padding-top: 5px;
+  .linha-genero {
+    color: gray;
   }
 }
 
