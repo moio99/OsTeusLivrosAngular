@@ -27,6 +27,7 @@ export class AdaptadorDaData extends NativeDateAdapter {
   }
 
   private _to2digit(n: number): string {
-    return ('00' + n).slice(-2);
+    // return ('00' + n).slice(-2);
+    return String(n).padStart(2, '0');
   }
 }

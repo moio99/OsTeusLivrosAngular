@@ -261,7 +261,7 @@ export class ListadoLivrosComponent implements OnInit {
       if (!paginasPorIdioma[dado.idioma]) {   // Se nom existe a matriz a vou criar
         paginasPorIdioma[dado.idioma] = 0;
       }
-      paginasPorIdioma[dado.idioma] += dado.paginas
+      paginasPorIdioma[dado.idioma] += dado.paginasLidas
 
       if (dado.idioma && !totalIdiomasIds.includes(dado.idioma)) {
         totalIdiomasIds.push(dado.idioma);
@@ -306,7 +306,7 @@ export class ListadoLivrosComponent implements OnInit {
     this.tipoOrdeacom.set(this.ordePaginas);
 
     this.listadoDados.update(dados =>
-      [...dados].sort((a, b) => new Ordeacom().ordear(a.paginas, b.paginas, this.inverso(), false))
+      [...dados].sort((a, b) => new Ordeacom().ordear(a.paginasLidas, b.paginasLidas, this.inverso(), false))
     );
   }
 

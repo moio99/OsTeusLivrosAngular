@@ -9,7 +9,7 @@ export interface ListadoLivros {
   id: string;
   titulo: string;
   tituloOriginal: string;
-  paginas: number;
+  paginasLidas: number;
   dataFimLeitura: Date;
   idioma: number;
   nomeIdioma: string;

@@ -13,8 +13,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "web_em_render": "https://osteuslivrosangular.onrender.com",
-    "web_em_render_api": "https://osteuslivrosnodejs.onrender.com/api/paginas/ListadoLivros?idUsuario=2&tipo=0"
+    "web_em_render": "https://osteuslivrosapp.onrender.com/login",
+    "web_em_render_api": "https://osteuslivrosnodejs.onrender.com/api/paginas/taboa/ListadoLivros?idUsuario=2&tipo=0"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
