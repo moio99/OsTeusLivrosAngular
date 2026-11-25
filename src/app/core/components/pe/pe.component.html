@@ -1,32 +1,32 @@
-<div class="contido mensagem-box" [class.is-visible]="visivel()">
+<div class="pe-contido mensagem-box" [class.is-visible]="visivel()">
 
   @if (tipo() === tipos.Info) {
-    <div class="contido__marco info">
-      <div class="contido__informacom">
+    <div class="pe-contido__marco info">
+      <div class="pe-contido__informacom">
         <img src="../../../../assets/images/informacom.png" alt="{{mensagem()}}">
         <span>{{mensagem()}}</span>
       </div>
     </div>
   }
   @if (tipo() === tipos.Sucesso) {
-    <div class="contido__marco sucesso">
-      <div class="contido__informacom">
+    <div class="pe-contido__marco sucesso">
+      <div class="pe-contido__informacom">
         <img src="../../../../assets/images/sucesso.png" alt="{{mensagem()}}">
         <span>{{mensagem()}}</span>
       </div>
     </div>
   }
   @if (tipo() === tipos.Aviso) {
-    <div class="contido__marco aviso">
-      <div class="contido__informacom">
+    <div class="pe-contido__marco aviso">
+      <div class="pe-contido__informacom">
         <img src="../../../../assets/images/aviso.png" alt="{{mensagem()}}">
         <span>{{mensagem()}}</span>
       </div>
     </div>
   }
   @if (tipo() === tipos.Erro) {
-    <div class="contido__marco erro">
-      <div class="contido__informacom">
+    <div class="pe-contido__marco erro">
+      <div class="pe-contido__informacom">
         <img src="../../../../assets/images/erro.png" alt="{{mensagem()}}">
         <span>{{mensagem()}}</span>
       </div>

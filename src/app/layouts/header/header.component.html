@@ -1,4 +1,4 @@
-<div class="contido">
+<div class="header-contido">
 
   <div class="menu-movel">
     <mat-icon fontIcon="menu"
@@ -6,12 +6,12 @@
     ></mat-icon>
   </div>
 
-  <div class="contido-titulo">
+  <div class="header-contido-titulo">
     <img src="../../../assets/images/titulo_esquerda.png" alt="">
     <span>{{ 'app.title' | transloco }}</span>
     <img src="../../../assets/images/titulo_dereita.png" alt="">
   </div>
-  <div class="contido-combo" [style.display]="layoutService.isMenuAberto() ? 'none' : 'flex'">
+  <div class="header-contido-combo" [style.display]="layoutService.isMenuAberto() ? 'none' : 'flex'">
     <!-- <mat-form-field>
       <mat-label>{{ 'common.language' | transloco}}</mat-label>
       <mat-select [value]="obxectoSeleccionado" (selectionChange)="trocarIdioma($event.value)">

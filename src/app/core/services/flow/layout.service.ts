@@ -41,7 +41,7 @@ export class LayoutService {
   //   return this.cerrarMenu$.asObservable();
   // }
 
-	public cerrarMenu(): void {
+	public fecharMenu(): void {
 		// this.cerrarMenu$.next();
     this._isMenuAberto.set(false);
 	}
