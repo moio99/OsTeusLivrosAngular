@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "Primu libru di a seria",
-    "list": "Lista", "loading": "Caricamentu...", "name": "Nome", "books": "Libri", "read": "Letti",
+    "list": "Lista", "loading": "Caricamentu...", "scrollToLoadImage": "Scorri in ghjò per caricà l'imagine...", "loadingImage": "Caricamentu di l'imagine...", "imageLoadError": "Ùn hè statu pussibule di caricà l'imagine.", "name": "Nome", "books": "Libri", "read": "Letti",
     "title": "Titulu", "originalTitle": "Titulu uriginale", "author": "Autore", "authors": "Autori",
     "genre": "Genere", "genres": "Generi", "pages": "Pagine", "rereads": "Riletture",
     "endReading": "Fine di lettura", "days": "Ghjorni", "score": "Valutazione", "yes": "Iè", "no": "Innò",

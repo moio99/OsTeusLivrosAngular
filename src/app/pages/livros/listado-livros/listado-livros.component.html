@@ -47,10 +47,13 @@
 @if (listadoDados().length > 0) {
   <table class="taboas-listado">
     <tr>
-      <th (click)="setOrdeTituloAlfabetico()">{{ 'common.title' | transloco }}<omla-orde-coluna
-        [nome]="ordeTituloAlfabetico"
-        [actual]="tipoOrdeacom()"
-        [inverso]="inverso()"></omla-orde-coluna></th>
+      <th (click)="setOrdeTituloAlfabetico()">
+        {{ 'common.title' | transloco }}
+        <omla-orde-coluna
+          [nome]="ordeTituloAlfabetico"
+          [actual]="tipoOrdeacom()"
+          [inverso]="inverso()"></omla-orde-coluna>
+      </th>
       <th>{{ 'common.originalTitle' | transloco }}</th>
       <th (click)="setOrdeAutorAlfabetico()">{{ 'booksList.authors' | transloco }}<omla-orde-coluna
         [nome]="ordeAutorAlfabetico"

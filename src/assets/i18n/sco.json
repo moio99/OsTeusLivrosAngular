@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "First buik in the series",
-    "list": "Leet", "loading": "Loadin...", "name": "Name", "books": "Buiks", "read": "Read",
+    "list": "Leet", "loading": "Loadin...", "scrollToLoadImage": "Scrool doon tae load the image...", "loadingImage": "Loadin image...", "imageLoadError": "Coudnae load the image.", "name": "Name", "books": "Buiks", "read": "Read",
     "title": "Title", "originalTitle": "Original title", "author": "Writer", "authors": "Writers",
     "genre": "Genre", "genres": "Genres", "pages": "Pages", "rereads": "Re-reads",
     "endReading": "End o readin", "days": "Days", "score": "Scaur", "yes": "Aye", "no": "Naw",

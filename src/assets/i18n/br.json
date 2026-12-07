@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "Levr kentañ an heuliad",
-    "list": "Roll", "loading": "O kargañ...", "name": "Anv", "books": "Levrioù", "read": "Lennet",
+    "list": "Roll", "loading": "O kargañ...", "scrollToLoadImage": "Riklañ d'an traoñ evit kargañ ar skeudenn...", "loadingImage": "O kargañ ar skeudenn...", "imageLoadError": "N'haller ket kargañ ar skeudenn.", "name": "Anv", "books": "Levrioù", "read": "Lennet",
     "title": "Titl", "originalTitle": "Titl orin", "author": "Skrivagner", "authors": "Skrivagnerien",
     "genre": "Rummad", "genres": "Rummadoù", "pages": "Pajennoù", "rereads": "Adlennadurioù",
     "endReading": "Dibenn al lenn", "days": "Deizioù", "score": "Notenn", "yes": "Ya", "no": "Nann",

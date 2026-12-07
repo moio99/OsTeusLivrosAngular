@@ -20,7 +20,7 @@
   "common": {
     "firstInSeries": "First book in the series",
     "list": "List",
-    "loading": "Loading...", "name": "Name", "books": "Books", "read": "Read",
+    "loading": "Loading...", "scrollToLoadImage": "Scroll down to load the image...", "loadingImage": "Loading image...", "imageLoadError": "Could not load the image.", "name": "Name", "books": "Books", "read": "Read",
     "title": "Title", "originalTitle": "Original title", "author": "Author", "authors": "Authors",
     "genre": "Genre", "genres": "Genres", "pages": "Pages", "rereads": "Rereads",
     "endReading": "End of reading", "days": "Days", "score": "Rating", "yes": "Yes", "no": "No",

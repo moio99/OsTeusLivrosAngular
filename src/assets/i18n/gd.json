@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "A’ chiad leabhar san t-sreath",
-    "list": "Liosta", "loading": "A’ luchdadh...", "name": "Ainm", "books": "Leabhraichean", "read": "Leughte",
+    "list": "Liosta", "loading": "A’ luchdadh...", "scrollToLoadImage": "Sgrolaich sìos gus an dealbh a luchdadh...", "loadingImage": "A’ luchdadh an deilbh...", "imageLoadError": "Cha b’ urrainn an dealbh a luchdadh.", "name": "Ainm", "books": "Leabhraichean", "read": "Leughte",
     "title": "Tiotal", "originalTitle": "Tiotal tùsail", "author": "Ùghdar", "authors": "Ùghdaran",
     "genre": "Gnè", "genres": "Gnèithean", "pages": "Duilleagan", "rereads": "Ath-leughaidhean",
     "endReading": "Deireadh leughaidh", "days": "Làithean", "score": "Rangachadh", "yes": "Tha", "no": "Chan eil",

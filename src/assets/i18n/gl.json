@@ -20,7 +20,7 @@
   "common": {
     "firstInSeries": "Primeiro livro da serie",
     "list": "Listado",
-    "loading": "Carregando...", "name": "Nome", "books": "Livros", "read": "Lidos",
+    "loading": "Carregando...", "scrollToLoadImage": "Despráza-te cara abaixo para carregar a imagem...", "loadingImage": "Carregando a imagem...", "imageLoadError": "Nom se puido carregar a imagem.", "name": "Nome", "books": "Livros", "read": "Lidos",
     "title": "Título", "originalTitle": "Título original", "author": "Autor", "authors": "Autores",
     "genre": "Género", "genres": "Géneros", "pages": "Páginas", "rereads": "Relecturas",
     "endReading": "Fim de leitura", "days": "Dias", "score": "Pontuaçom", "yes": "Si", "no": "Nom",
@@ -88,7 +88,7 @@
   },
   "statistics": {
     "languages": "Idiomas", "years": "Anos", "genres": "Géneros", "quantity": "Quantidade",
-    "rereads": "Relecturas", "pages": "Páginas", "quantityTooltip": "Cantidade", "viewChart": "Ver o gráfico",
+    "rereads": "Relecturas", "pages": "Páginas", "quantityTooltip": "Quantidade", "viewChart": "Ver o gráfico",
     "chartTitle": "Estatísticas por idioma", "pagesReadByYear": "Páginas lidas por ano"
   },
   "booksList": {

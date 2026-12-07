@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Primu libru de sa sèrie",
-    "list": "Elencu", "loading": "Carrigamentu...", "name": "Nùmene", "books": "Libros", "read": "Lèghidos",
+    "list": "Elencu", "loading": "Carrigamentu...", "scrollToLoadImage": "Scorri in giosso pro carrigare s'immàgine...", "loadingImage": "Carrigamentu de s'immàgine...", "imageLoadError": "No si podet carrigare s'immàgine.", "name": "Nùmene", "books": "Libros", "read": "Lèghidos",
     "title": "Tìtulu", "originalTitle": "Tìtulu originale", "author": "Autore", "authors": "Autores",
     "genre": "Genere", "genres": "Genres", "pages": "Pàginas", "rereads": "Torra-leghidas",
     "endReading": "Fine de sa lèghida", "days": "Dìes", "score": "Valutatzione", "yes": "Eja", "no": "Nono",

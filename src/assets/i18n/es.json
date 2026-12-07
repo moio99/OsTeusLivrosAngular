@@ -29,6 +29,9 @@
   "common": {
     "firstInSeries": "Primer libro de la serie",
     "loading": "Cargando...",
+    "scrollToLoadImage": "Desplázate hacia abajo para cargar la imagen...",
+    "loadingImage": "Cargando imagen...",
+    "imageLoadError": "No se pudo cargar la imagen.",
     "name": "Nombre",
     "books": "Libros",
     "read": "Leídos",

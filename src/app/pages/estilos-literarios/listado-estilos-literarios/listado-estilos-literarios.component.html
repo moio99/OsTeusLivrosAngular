@@ -43,4 +43,15 @@
     }
   </table>
 }
-<img class="grafico-estilos" src="../../../../assets/images/Movimientos-literarios.png" alt="">
+@defer (on hover) {
+  <img class="grafico-estilos" src="../../../../assets/images/Movimientos-literarios.png" alt="">
+} @placeholder {
+  <!-- O que se ve antes de que se active a carga -->
+  <p>{{ 'common.scrollToLoadImage' | transloco }}</p>
+} @loading (minimum 500ms) {
+  <!-- O que se ve mentres se descarga o compoñente -->
+  <p>{{ 'common.loadingImage' | transloco }}</p>
+} @error {
+  <!-- Se falla a descarga do compoñente -->
+  <p>{{ 'common.imageLoadError' | transloco }}</p>
+}

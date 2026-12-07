@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "An chéad leabhar sa tsraith",
-    "list": "Liosta", "loading": "Á lódáil...", "name": "Ainm", "books": "Leabhair", "read": "Léite",
+    "list": "Liosta", "loading": "Á lódáil...", "scrollToLoadImage": "Scrollaigh síos chun an íomhá a luchtú...", "loadingImage": "Íomhá á luchtú...", "imageLoadError": "Níorbh fhéidir an íomhá a luchtú.", "name": "Ainm", "books": "Leabhair", "read": "Léite",
     "title": "Teideal", "originalTitle": "Bunteideal", "author": "Údar", "authors": "Údair",
     "genre": "Seánra", "genres": "Seánraí", "pages": "Leathanaigh", "rereads": "Athléamh",
     "endReading": "Deireadh na léitheoireachta", "days": "Laethanta", "score": "Rátáil", "yes": "Tá", "no": "Níl",

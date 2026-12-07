@@ -21,7 +21,7 @@
   "common": {
     "firstInSeries": "Erster Band der Reihe",
     "list": "Liste",
-    "loading": "Wird geladen...", "name": "Name", "books": "Bücher", "read": "Gelesen",
+    "loading": "Wird geladen...", "scrollToLoadImage": "Scrollen Sie nach unten, um das Bild zu laden...", "loadingImage": "Bild wird geladen...", "imageLoadError": "Das Bild konnte nicht geladen werden.", "name": "Name", "books": "Bücher", "read": "Gelesen",
     "title": "Titel", "originalTitle": "Originaltitel", "author": "Autor", "authors": "Autoren",
     "genre": "Genre", "genres": "Genres", "pages": "Seiten", "rereads": "Wiederholtes Lesen",
     "endReading": "Ende der Lektüre", "days": "Tage", "score": "Bewertung", "yes": "Ja", "no": "Nein",

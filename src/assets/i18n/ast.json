@@ -20,7 +20,7 @@
   "common": {
     "firstInSeries": "Primer llibru de la serie",
     "list": "Llistáu",
-    "loading": "Cargando...", "name": "Nome", "books": "Llibros", "read": "Lleíos",
+    "loading": "Cargando...", "scrollToLoadImage": "Desplázate p'abaxo pa cargar la imaxe...", "loadingImage": "Cargando la imaxe...", "imageLoadError": "Nun se pudo cargar la imaxe.", "name": "Nome", "books": "Llibros", "read": "Lleíos",
     "title": "Títulu", "originalTitle": "Títulu orixinal", "author": "Autor", "authors": "Autores",
     "genre": "Xéneru", "genres": "Xéneros", "pages": "Páxines", "rereads": "Relectures",
     "endReading": "Fin de llectura", "days": "Díes", "score": "Puntuación", "yes": "Sí", "no": "Non",

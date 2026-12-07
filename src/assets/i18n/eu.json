@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Bildumako lehen liburua",
-    "loading": "Kargatzen...", "name": "Izena", "books": "Liburuak", "read": "Irakurrita",
+    "loading": "Kargatzen...", "scrollToLoadImage": "Joan behera irudia kargatzeko...", "loadingImage": "Irudia kargatzen...", "imageLoadError": "Ezin izan da irudia kargatu.", "name": "Izena", "books": "Liburuak", "read": "Irakurrita",
     "title": "Izenburua", "originalTitle": "Jatorrizko izenburua", "author": "Egilea", "authors": "Egileak",
     "genre": "Generoa", "genres": "Generoak", "pages": "Orriak", "rereads": "Berrirakurketak",
     "endReading": "Irakurketaren amaiera", "days": "Egunak", "score": "Puntuazioa", "yes": "Bai", "no": "Ez",

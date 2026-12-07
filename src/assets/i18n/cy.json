@@ -13,7 +13,7 @@
   },
   "common": {
     "firstInSeries": "Llyfr cyntaf y gyfres",
-    "list": "Rhestr", "loading": "Yn llwytho...", "name": "Enw", "books": "Llyfrau", "read": "Wedi'u darllen",
+    "list": "Rhestr", "loading": "Yn llwytho...", "scrollToLoadImage": "Sgroliwch i lawr i lwytho'r ddelwedd...", "loadingImage": "Yn llwytho'r ddelwedd...", "imageLoadError": "Methwyd llwytho'r ddelwedd.", "name": "Enw", "books": "Llyfrau", "read": "Wedi'u darllen",
     "title": "Teitl", "originalTitle": "Teitl gwreiddiol", "author": "Awdur", "authors": "Awduron",
     "genre": "Genre", "genres": "Genres", "pages": "Tudalennau", "rereads": "Ailddarlleniadau",
     "endReading": "Diwedd darllen", "days": "Dyddiau", "score": "Sgôr", "yes": "Iawn", "no": "Na",
