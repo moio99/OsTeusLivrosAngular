@@ -237,7 +237,7 @@ export class EstadisticasComponent implements OnInit, PeticomPendenteComponent {
         },
         complete: () => {
           this.isDadosCombosPendente = false;
-          console.log('Todas las estadísticas cargadas');
+          // console.log('Todas as estadísticas carregadas');
         }
     });
   }

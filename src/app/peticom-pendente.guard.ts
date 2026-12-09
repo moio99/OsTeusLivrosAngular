@@ -11,7 +11,7 @@ export interface PeticomPendenteComponent {
 export const peticomPendenteRequestGuard: CanDeactivateFn<PeticomPendenteComponent> = (
   component: PeticomPendenteComponent
 ) => {
-  const todoService = inject(OutrosService); // Si necesitas el servicio en el Guard
+  const todoService = inject(OutrosService); // Se se precisa o serviço no Guard
 
   // Úsa-se se o componente tem podoDeactivate(), setá posto em EstadisticasComponent com implements
   // no app.routes.ts para ir ao EstadisticasComponent tem canDeactivate: [PeticomPendenteRequestGuard]

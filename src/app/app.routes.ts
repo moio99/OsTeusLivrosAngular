@@ -54,7 +54,8 @@ export const routes: Routes = [
         path: 'autores', title: 'OTL - Autores',
         loadChildren: () => import('./../app/pages/autores/listado-autores/listado-autores.component')
           .then(m => m.childRoutes),
-        canActivate: [autorizacomAccessoGuard]
+        canActivate: [autorizacomAccessoGuard],
+        data: { precarregaDoComponhente: true }   // Todos os que tenham isto a true seram precarregados.
       },
         {
           path: 'autores/porNacionalidade',
@@ -110,7 +111,7 @@ export const routes: Routes = [
 export const appRootingProviders = [
   provideRouter(
     routes,
-    // engado o seguinte para que o componhente de Livros o precarregue ao finalizar a primeira carrega.
+    // engado o seguinte para que os componhentes dos listados de livros e autroes seja precarregados ao finalizar a primeira carrega.
     withPreloading(MeuPreloadStrategy),
     withComponentInputBinding()           // Activa a vinculaçom para poder obter os dados dos resolvers
   )
