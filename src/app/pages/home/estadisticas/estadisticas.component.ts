@@ -1,10 +1,10 @@
 import { Component, computed, ElementRef, inject, OnInit, signal, ViewChild  } from '@angular/core';
 import { Router } from '@angular/router';
 import { first } from 'rxjs/operators';
-import { EstadisticasService, GraficosService, OutrosService} from '@servizosApi';
-import { DadosOutrosService, LayoutService } from '@servizosFlow';
+import { EstadisticasService, GraficosService} from '@servizosApi';
+import { LayoutService } from '@servizosFlow';
 import { OrdeColunaComponent } from '@componhentesComuns';
-import { Estadisticas, GraficosData, Outros } from '@interfaces';
+import { Estadisticas, GraficosData } from '@interfaces';
 import { forkJoin } from 'rxjs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -23,7 +23,7 @@ import { Ordeacom } from '../../../shared/classes/ordeacom';
 })
 export class EstadisticasComponent implements OnInit, PeticomPendenteComponent {
 
-  isDadosCombosPendente = true;
+  isDadosCombosPendente = true;     // tinha mais sentido quando se carregabam os dadosOutros nesta página antes de ir a Livro ou Autor
   tipos = EstadisticasTipo;
   idiomasSignal = signal<Estadisticas[]>([]);
   anosSignal = signal<Estadisticas[]>([]);
@@ -82,18 +82,16 @@ export class EstadisticasComponent implements OnInit, PeticomPendenteComponent {
 
   private readonly layoutService = inject(LayoutService);
   private readonly router = inject(Router);
-  private readonly dadosOutrosService = inject(DadosOutrosService);
   private readonly estadisticasService = inject(EstadisticasService);
-  private readonly outrosService = inject(OutrosService);
   private readonly graficosService = inject(GraficosService);
   private readonly translocoService = inject(TranslocoService);
 
   ngOnInit(): void {
     this.layoutService.amosarInfo(undefined);
     this.obterEstadisticas();
-    this.obterDadosOutros();
   }
 
+  // tinha mais sentido quando se carregabam os dadosOutros nesta página antes de ir a Livro ou Autor
   podoDeactivate(): boolean {
     if (this.isDadosCombosPendente) {
       alert(this.translocoService.translate('common.pendingData'));
@@ -233,13 +231,14 @@ export class EstadisticasComponent implements OnInit, PeticomPendenteComponent {
           this.anosSignal.set(this.dadosObtidos(EstadisticasTipo.Ano, res2));
           this.generosSignal.set(this.dadosObtidos(EstadisticasTipo.Genero, res3));
         },
-        error: (err) => {
+        error: () => {
           this.layoutService.amosarInfo({tipo: InformacomPeTipo.Erro,
             mensagem: this.translocoService.translate('common.loadDataError')});
         },
-        // complete: () => {
-        //   console.log('Todas las estadísticas cargadas');
-        // }
+        complete: () => {
+          this.isDadosCombosPendente = false;
+          console.log('Todas las estadísticas cargadas');
+        }
     });
   }
 
@@ -275,24 +274,6 @@ export class EstadisticasComponent implements OnInit, PeticomPendenteComponent {
         mensagem: this.translocoService.translate('common.noDataReceived')
       });
       console.debug('Nom se obtiverom dados');
-    }
-  }
-
-  private obterDadosOutros() {
-    if (this.dadosOutrosService.haDadosOutrosCache()) {
-      this.isDadosCombosPendente = false;
-    } else {
-      this.outrosService.getTodo()
-        .pipe(first())
-        .subscribe({
-          next: (data: Outros) => {
-            this.isDadosCombosPendente = false;
-            this.dadosOutrosService.setDadosOutrosCache(data);
-          },
-          error: () => {
-            this.isDadosCombosPendente = false;
-          },
-      });
     }
   }
 

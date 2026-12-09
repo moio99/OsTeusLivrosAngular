@@ -394,7 +394,7 @@ export const childRoutes: Routes = [
     path: 'livro',
     component: LivroComponent,
     resolve: {
-      dadosOutros: dadosOutrosResolver          // <-- Gardamos o resultado baixo o nome "dadosOutros"
+      dadosOutros: dadosOutrosResolver   // <-- O nome da clave ('dadosOutros') debe coincidir co input no compoñente
     },
   }
 ];

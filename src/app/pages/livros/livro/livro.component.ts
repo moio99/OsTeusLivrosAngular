@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject, effect, DestroyRef } from '@angular/core';
+import { Component, OnInit, signal, inject, effect, DestroyRef, input } from '@angular/core';
 import { catchError, EMPTY, first, forkJoin, Observable, of, switchMap, tap } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GraficosService, LivrosService, OutrosService, RelecturasService } from '@servizosApi';
@@ -56,6 +56,8 @@ export class LivroComponent implements OnInit {
   autoresLivro = signal<SimpleObjet[]>([]);
   generosLivro = signal<SimpleObjet[]>([]);
   dadosRelecturas = signal<RelecturaListado[]>([]);
+  readonly dadosOutros = input.required<Outros>();    // Os dados lhe chegam dende o Resolve dadosOutrosResolver, ainda que nom o uso porque os colho da caché
+  readonly ppp = input.required<string>();    // Os dados lhe chegam dende o Resolve dadosOutrosResolver, ainda que nom o uso porque os colho da caché
   diasLeitura = 0;
 
   pontuacomEstrelas: number | undefined;
@@ -139,6 +141,8 @@ export class LivroComponent implements OnInit {
           this.modo.set(EstadosPagina.soVisualizar);
         id = parametros.id;
         this.idRelectura = parametros.idRelectura === undefined ? '0' : parametros.idRelectura;
+        //console.log('Dados do resolve', this.dadosOutros())
+        this.estabellecerDadosOutros();
         this.obterDados(parametros.id);
       }
     );
@@ -146,13 +150,6 @@ export class LivroComponent implements OnInit {
   }
 
   private obterDados(idLivro: string) {
-
-    const dadosOutros = this.route.snapshot.data['dadosOutros'] as Outros;  // Obtido previamente no dadosOutrosResolver
-    console.log('>>>>>>>>>>>>>>>>>>>>>', dadosOutros)
-
-    this.dadosOutrosService.setDadosOutrosCache(dadosOutros);
-    this.dadosOutrosObtidos();
-
     const observavel1 = this.relecturasService.getRelecturas(idLivro);
 
     const dadosPagina = this.dadosPaginasService.getDadosPagina(idLivro, this.nomePagina);
@@ -185,7 +182,7 @@ export class LivroComponent implements OnInit {
     });
   }
 
-  private dadosOutrosObtidos() {
+  private estabellecerDadosOutros() {
     const dados = this.dadosOutrosService.getDadosOutrosCache();
     if (dados) {
 

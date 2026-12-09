@@ -1,4 +1,4 @@
-import { provideRouter, Routes, withPreloading } from '@angular/router';
+import { provideRouter, Routes, withComponentInputBinding, withPreloading } from '@angular/router';
 import { EstadisticasComponent } from './pages/home/estadisticas/estadisticas.component';
 import { autorizacomAccessoGuard } from './auth.guard';
 import { LoginComponent } from './pages/login/login.component';
@@ -111,6 +111,7 @@ export const appRootingProviders = [
   provideRouter(
     routes,
     // engado o seguinte para que o componhente de Livros o precarregue ao finalizar a primeira carrega.
-    withPreloading(MeuPreloadStrategy)
+    withPreloading(MeuPreloadStrategy),
+    withComponentInputBinding()           // Activa a vinculaçom para poder obter os dados dos resolvers
   )
 ];
