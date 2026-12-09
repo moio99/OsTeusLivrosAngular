@@ -16,6 +16,7 @@ import { environment, environments } from '../../../../environments/environment'
 import { TartaChartOptions } from '../../../core/types/chart.options';
 import { Ordeacom } from '../../../shared/classes/ordeacom';
 import { LivroComponent } from '../livro/livro.component';
+import { dadosOutrosResolver } from '../../../core/resolvers/dados-outros.resolver';
 
 @Component({
   selector: 'omla-listado-livros',
@@ -391,6 +392,9 @@ export const childRoutes: Routes = [
   },
   {
     path: 'livro',
-    component: LivroComponent
+    component: LivroComponent,
+    resolve: {
+      dadosOutros: dadosOutrosResolver          // <-- Gardamos o resultado baixo o nome "dadosOutros"
+    },
   }
 ];

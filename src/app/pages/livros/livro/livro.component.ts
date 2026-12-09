@@ -13,7 +13,7 @@ import { MatDatepickerModule} from '@angular/material/datepicker';
 import { Title } from '@angular/platform-browser';
 import { MultiDados, MultiSelecomDialogComponent } from '@componhentesComuns';
 import { MatNativeDateModule } from '@angular/material/core';
-import { datasUltimosAnos, Livro, Relectura, RelecturaListado, RelecturaData, ObjetoSimpleIdNome } from '@interfaces';
+import { datasUltimosAnos, Livro, Relectura, RelecturaListado, RelecturaData, ObjetoSimpleIdNome, Outros } from '@interfaces';
 import { LivroRelecturasComponent } from './livro-relecturas.component';
 import { LivroFormPresenterComponent } from './livro-form-presenter.component';
 import { LivroFormStateService } from './livro-form-state.service';
@@ -147,35 +147,32 @@ export class LivroComponent implements OnInit {
 
   private obterDados(idLivro: string) {
 
-    const dadosOutrosCache = this.dadosOutrosService.getDadosOutrosCache();
-    const observavel1 = dadosOutrosCache
-      ? of(dadosOutrosCache)
-      : this.outrosService.getTodo().pipe(
-          tap((res) => this.dadosOutrosService.setDadosOutrosCache(res))
-        );
+    const dadosOutros = this.route.snapshot.data['dadosOutros'] as Outros;  // Obtido previamente no dadosOutrosResolver
+    console.log('>>>>>>>>>>>>>>>>>>>>>', dadosOutros)
 
-    const observavel2 = this.relecturasService.getRelecturas(idLivro);
+    this.dadosOutrosService.setDadosOutrosCache(dadosOutros);
+    this.dadosOutrosObtidos();
+
+    const observavel1 = this.relecturasService.getRelecturas(idLivro);
 
     const dadosPagina = this.dadosPaginasService.getDadosPagina(idLivro, this.nomePagina);
-    const observavel3 = dadosPagina?.elemento
+    const observavel2 = dadosPagina?.elemento
       ? of({ data: [dadosPagina.elemento], meta: { id: Number(idLivro) } } as BaseListadoDadosApi<Livro>)
       : this.livrosService.getLivro(idLivro);
 
-    forkJoin([observavel1, observavel2, observavel3])
+    forkJoin([observavel1, observavel2])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ([res1, res2, res3]) => {
-          this.dadosOutrosService.setDadosOutrosCache(res1);
-          this.dadosOutrosObtidos();
+        next: ([res1, res2]) => {
 
-          this.dadosRelecturasObtidos(res2);
+          this.dadosRelecturasObtidos(res1);
 
           if (dadosPagina && dadosPagina.elemento) {
             this.dadosDoLivro = dadosPagina.elemento;
             this.setDadoEngadido();
             this.setDadosLivroForm();
           } else {
-            this.dadosObtidosDoLivro(res3);
+            this.dadosObtidosDoLivro(res2);
           }
         },
         error: (err) => {
@@ -264,7 +261,7 @@ export class LivroComponent implements OnInit {
       this.layoutService.amosarInfo({tipo: InformacomPeTipo.Erro, mensagem: this.translocoService.translate('common.noDataReceived'), duracom: 10});
   }
 
-    /**
+  /**
    * Calcula os días pasados dende a última leitura
    * @param dados Matriz coas datas do ano actual e do anterior para colher a data mais recente e calcuar a partir dela.
    */
