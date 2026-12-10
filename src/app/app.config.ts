@@ -9,6 +9,8 @@ import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat';
 import { environment, environments } from '../environments/environment';
+import { TranslocoTitleStrategy } from './core/services/flow/transloco-title.strategy';
+import { TitleStrategy } from '@angular/router';
 
 const availableLangs = ['gl', 'es', 'en', 'de', 'ca', 'eu', 'ast', 'pt', 'an', 'ga', 'fr', 'br', 'co', 'cy', 'sco', 'gd', 'it', 'sc', 'roa-gal'];
 
@@ -61,6 +63,7 @@ export const appConfig: ApplicationConfig = {
       }
     ),
     appRootingProviders,
+    { provide: TitleStrategy, useClass: TranslocoTitleStrategy },   // para traducir os títulos das páginas
     provideTranslocoMessageformat()        // para traduzir correctamente os plurais (livro -> livros, liburu -> liburuak)
   ],
 };
