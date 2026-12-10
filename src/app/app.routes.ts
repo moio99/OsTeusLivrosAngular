@@ -31,14 +31,13 @@ export const routes: Routes = [
       { path: 'estadisticas',
         component: EstadisticasComponent,
         title: 'OTL - Estadísticas',
-        canActivate: [autorizacomAccessoGuard],     // Pode ir o usuario a esta ruta?
+        canActivate: [autorizacomAccessoGuard],       // Pode ir o usuario a esta ruta?
         canDeactivate: [peticomPendenteRequestGuard]  // Pode o usuario abandonar esta ruta? (formulario imcompleto, se já se obtiverom todos os dados, etc.)
       },
       /* { path: 'livros', title: 'OTL - livros'
-        , loadComponent: () => import('./../app/pages/livros/listado-livros/listado-livros.component')
+        , loadComponent: () => import('./../app/pages/livros/listado-livros/listado-livros.component')  // Para carregar en diferido um único componhente
           .then(m => m.ListadoLivrosComponent) }, */
-      {
-        path: 'graficos', title: 'OTL - Gráficos',
+      { path: 'graficos', title: 'OTL - Gráficos',
         loadChildren: () => import('./../app/pages/graficos/anos-paginas-idiomas/anos-paginas-idiomas.component')
           .then(m => m.childRoutes),
         canActivate: [autorizacomAccessoGuard]
@@ -48,27 +47,29 @@ export const routes: Routes = [
         loadChildren: () => import('./../app/pages/livros/listado-livros/listado-livros.component')
           .then(m => m.childRoutes),
         canActivate: [autorizacomAccessoGuard],
-        data: { precarregaDoComponhente: true }     // para que se precarregue co primeira carrega da aplicaçom (nas outras por defecto está false)
+        data: { precarregaDoComponhente: true } // para que se precarregue co primeira carrega da aplicaçom (nas outras por defecto está false)
       },
       {
         path: 'autores', title: 'OTL - Autores',
         loadChildren: () => import('./../app/pages/autores/listado-autores/listado-autores.component')
           .then(m => m.childRoutes),
         canActivate: [autorizacomAccessoGuard],
-        data: { precarregaDoComponhente: true }   // Todos os que tenham isto a true seram precarregados.
+        data: { precarregaDoComponhente: true }   // Todos os que tenham isto a true seram precarregados, no login ou na primeira
+                                                  // página que se carregue, o que se precarrega é o chunk (o javaScript)
+                                                  // para este caso pregarregase a página do listado, por tipos, e a de Autor
       },
-        {
-          path: 'autores/porNacionalidade',
-          title: 'Por Nacionalidade',
-          loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
-            .then(m => m.PorTiposComponent) // Standalone component
-        },
-        {
-          path: 'autores/porPais',
-          title: 'Por País',
-          loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
-            .then(m => m.PorTiposComponent) // Standalone component
-        },
+          {
+            path: 'autores/porNacionalidade',
+            title: 'Por Nacionalidade',
+            loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
+              .then(m => m.PorTiposComponent) // Standalone component
+          },
+          {
+            path: 'autores/porPais',
+            title: 'Por País',
+            loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
+              .then(m => m.PorTiposComponent) // Standalone component
+          },
       {
         path: 'editoriais', title: 'OTL - Editoriais',
         loadChildren: () => import('./../app/pages/editoriais/listado-editoriais/listado-editoriais.component')
@@ -111,7 +112,8 @@ export const routes: Routes = [
 export const appRootingProviders = [
   provideRouter(
     routes,
-    // engado o seguinte para que os componhentes dos listados de livros e autroes seja precarregados ao finalizar a primeira carrega.
+    // engado o seguinte para que os componhentes dos listados de livros e autroes seja precarregados ao finalizar a primeira carrega
+    // mesmo se é a do login.
     withPreloading(MeuPreloadStrategy),
     withComponentInputBinding()           // Activa a vinculaçom para poder obter os dados dos resolvers
   )
