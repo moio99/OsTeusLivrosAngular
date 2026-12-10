@@ -1,6 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { Routes } from '@angular/router';
-import { ColecomComponent } from '../colecom/colecom.component';
 import { CommonModule } from '@angular/common';
 import { Colecom, ListadoColecons } from '@interfaces';
 import { ColeconsService } from '@servizosApi';
@@ -49,14 +47,3 @@ export class ListadoColeconsComponent extends BaseListadoComponent<ListadoColeco
     );
   }
 }
-
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoColeconsComponent,
-  },
-  {
-    path: 'colecom',
-    component: ColecomComponent
-  }
-];

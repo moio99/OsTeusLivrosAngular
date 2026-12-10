@@ -1,9 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { Routes } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Ordeacom } from '../../../shared/classes/ordeacom';
 import { OrdeColunaComponent, BaseListadoComponent } from '@componhentesComuns';
-import { EstiloLiterarioComponent } from '../estilo-literario/estilo-literario.component';
 import { EstilosLiterariosService } from '@servizosApi';
 import { EstiloLiterario, ListadoEstilosLiterarios } from '@interfaces';
 import { Observable } from 'rxjs';
@@ -94,14 +92,3 @@ export class ListadoEstilosLiterariosComponent extends BaseListadoComponent<List
     });
   }
 }
-
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoEstilosLiterariosComponent,
-  },
-  {
-    path: 'estilo-literario',
-    component: EstiloLiterarioComponent
-  }
-];

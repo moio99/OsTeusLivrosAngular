@@ -1,9 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { Routes } from '@angular/router';
 import { Biblioteca, ListadoBibliotecas } from '@interfaces';
 import { BibliotecasService } from '@servizosApi';
 import { CommonModule } from '@angular/common';
-import { BibliotecaComponent } from '../biblioteca/biblioteca.component';
 import { BaseListadoComponent } from '@componhentesComuns';
 import { Observable } from 'rxjs';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -48,14 +46,3 @@ export class ListadoBibliotecasComponent extends BaseListadoComponent<ListadoBib
     );
   }
 }
-
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoBibliotecasComponent,
-  },
-  {
-    path: 'biblioteca',
-    component: BibliotecaComponent
-  }
-];

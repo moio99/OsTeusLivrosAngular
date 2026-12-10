@@ -1,6 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { Routes } from '@angular/router';
-import { GeneroComponent } from '../genero/genero.component';
 import { CommonModule } from '@angular/common';
 import { Genero, ListadoGeneros } from '@interfaces';
 import { GenerosService } from '@servizosApi';
@@ -106,14 +104,3 @@ export class ListadoGenerosComponent extends BaseListadoComponent<ListadoGeneros
     });
   }
 }
-
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoGenerosComponent,
-  },
-  {
-    path: 'genero',
-    component: GeneroComponent
-  }
-];

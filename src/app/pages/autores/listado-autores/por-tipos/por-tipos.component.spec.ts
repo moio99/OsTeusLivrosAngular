@@ -1,72 +1,48 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ActivatedRoute } from '@angular/router';
 import { PorTiposComponent } from './por-tipos.component';
 import { AutoresService } from '../../../../core/services/api/autores.service';
+import { LayoutService } from '@servizosFlow';
+import { TranslocoService } from '@jsverse/transloco';
+import { ListadosAutoresTipos } from '@enumerados';
+import { of } from 'rxjs';
 
 describe('PorTiposComponent', () => {
-  let component: PorTiposComponent;
   let fixture: ComponentFixture<PorTiposComponent>;
-  let activatedRoute: any;
 
-  beforeEach(async () => {
+  async function createComponent(path: string) {
     const autoresServiceMock = {
-      getListadoAutores: jest.fn(),
-      getListadoAutoresPorNacons: jest.fn(),
-      getListadoAutoresPorPaises: jest.fn(),
-      getListadoAutoresFiltrados: jest.fn(),
-      getAutor: jest.fn(),
-      getAutorPorNome: jest.fn(),
-      postAutor: jest.fn(),
-      putAutor: jest.fn(),
-      borrarAutor: jest.fn()
-    };
-
-    const outrosServiceMock = {
-      getNacionalidades: jest.fn(),
+      getListadoAutoresPorNacons: jest.fn().mockReturnValue(of({ data: [] })),
+      getListadoAutoresPorPaises: jest.fn().mockReturnValue(of({ data: [] })),
+      setListadoAutoresPorNacons: jest.fn(),
+      setListadoAutoresPorPaises: jest.fn()
     };
 
     await TestBed.configureTestingModule({
-      //declarations: [ PorTiposComponent ],    Isto nom vale porque é standalone
       providers: [
-        { provide: ActivatedRoute, useValue: activatedRoute },
+        { provide: ActivatedRoute, useValue: { snapshot: { routeConfig: { path } } } },
         { provide: AutoresService, useValue: autoresServiceMock },
-        // { provide: OutrosService, useValue: outrosServiceMock }
+        { provide: LayoutService, useValue: { amosarInfo: jest.fn() } },
+        { provide: TranslocoService, useValue: { translate: jest.fn().mockReturnValue('') } }
       ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(PorTiposComponent);
-    component = fixture.componentInstance;
+    return fixture.componentInstance;
+  }
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('selects nationality for the porNacionalidade route', async () => {
+    const component = await createComponent('porNacionalidade');
+
+    expect(component.tipo()).toBe(ListadosAutoresTipos.porNacionalidade);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  it('selects country for the porPais route', async () => {
+    const component = await createComponent('porPais');
 
-
-/* import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { PorTiposComponent } from './por-tipos.component';
-
-describe('PorTiposComponent', () => {
-  let component: PorTiposComponent;
-  let fixture: ComponentFixture<PorTiposComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ PorTiposComponent ]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(PorTiposComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(component.tipo()).toBe(ListadosAutoresTipos.porPais);
   });
 });
- */

@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterModule, Routes } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { map, Observable } from 'rxjs';
 import { ListadoAutores, ParametrosAutor } from '@interfaces';
 import { AutoresService } from '@servizosApi';
@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ListadosAutoresTipos, InformacomPeTipo, DadosComplentarios } from '@enumerados';
 import { BaseListadoDadosApi } from '@models';
-import { AutorComponent } from '../autor/autor.component';
 import { DadosOutrosService } from '@servizosFlow';
 import { environment, environments } from '../../../../environments/environment';
 import { Ordeacom } from '../../../shared/classes/ordeacom';
@@ -142,15 +141,3 @@ export class ListadoAutoresComponent extends BaseListadoComponent<ListadoAutores
     this.tipoOrdeacom.set(this.numeroLivrosLidos);
   }
 }
-
-// chámase dende app.routes.ts
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoAutoresComponent,
-  },
-  {
-    path: 'autor',
-    component: AutorComponent
-  }
-];

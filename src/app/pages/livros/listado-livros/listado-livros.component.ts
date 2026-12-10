@@ -1,5 +1,5 @@
 import { Component, computed, inject, OnInit, signal, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router, Routes } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { first, map, tap } from 'rxjs/operators';
 import { GenerosService, LivrosService, OutrosService } from '@servizosApi';
 import { LayoutService, DadosPaginasService, CoresIdiomasService, DadosPagina } from '@servizosFlow';
@@ -15,8 +15,6 @@ import { BaseListadoDadosApi } from '@models';
 import { environment, environments } from '../../../../environments/environment';
 import { TartaChartOptions } from '../../../core/types/chart.options';
 import { Ordeacom } from '../../../shared/classes/ordeacom';
-import { LivroComponent } from '../livro/livro.component';
-import { dadosOutrosResolver } from '../../../core/resolvers/dados-outros.resolver';
 
 @Component({
   selector: 'omla-listado-livros',
@@ -383,18 +381,3 @@ export class ListadoLivrosComponent implements OnInit {
     }
   }
 }
-
-// chámase dende app.routes.ts
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoLivrosComponent,
-  },
-  {
-    path: 'livro',
-    component: LivroComponent,
-    resolve: {
-      dadosOutros: dadosOutrosResolver   // <-- O nome da clave ('dadosOutros') debe coincidir co input no compoñente
-    },
-  }
-];

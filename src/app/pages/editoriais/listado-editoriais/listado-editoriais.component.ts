@@ -1,11 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { Routes } from '@angular/router';
 import { OrdeColunaComponent, BaseListadoComponent } from '@componhentesComuns';
-import { Editorial, EditorialForm, ListadoEditoriais } from '@interfaces';
+import { Editorial, ListadoEditoriais } from '@interfaces';
 import { EditoriaisService } from '@servizosApi';
 import { Ordeacom } from '../../../shared/classes/ordeacom';
-import { EditorialComponent } from '../editorial/editorial.component';
 import { Observable } from 'rxjs';
 import { environment, environments } from '../../../../environments/environment';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -88,14 +86,3 @@ export class ListadoEditoriaisComponent extends BaseListadoComponent<ListadoEdit
     });
   }
 }
-
-export const childRoutes: Routes = [
-  {
-    path: '',
-    component: ListadoEditoriaisComponent,
-  },
-  {
-    path: 'editorial',
-    component: EditorialComponent
-  }
-];

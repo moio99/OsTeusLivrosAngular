@@ -27,8 +27,8 @@ export class PorTiposComponent {
   private router = inject(Router);
   private readonly translocoService = inject(TranslocoService);
 
-  tipo = signal<ListadosAutoresTipos | undefined>(
-    this.route.snapshot.url[1].path === 'porPais' ? ListadosAutoresTipos.porPais : ListadosAutoresTipos.porNacionalidade
+  tipo = signal<ListadosAutoresTipos>(
+    this.route.snapshot.routeConfig?.path === 'porPais' ? ListadosAutoresTipos.porPais : ListadosAutoresTipos.porNacionalidade
   );
 
   listadoResource = rxResource({

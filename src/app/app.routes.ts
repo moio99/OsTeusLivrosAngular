@@ -12,14 +12,17 @@ import { MeuPreloadStrategy } from './CustomPreloadStrategy';
 const rotaPorDefecto = environments.dev || environments.test ? 'estadisticas' : 'login';
 
 export const routes: Routes = [
-  { path: '', redirectTo: rotaPorDefecto, pathMatch:'full', title: 'OTL - login' },
+  { path: '', redirectTo: rotaPorDefecto, pathMatch:'full', },
   {
     path: 'login',
+    // title: () => inject(TranslocoService).selectTranslate('common.author'),
+    title: 'common.nothing',
     component: LayoutBaleiroComponent,
     children: [{ path: '', component: LoginComponent }]
   },
   {
     path: 'alta',
+    title: 'common.nothing',
     component: LayoutBaleiroComponent,
     children: [{ path: '', component: UsuarioComponent }]
   },
@@ -30,78 +33,68 @@ export const routes: Routes = [
     children: [
       { path: 'estadisticas',
         component: EstadisticasComponent,
-        title: 'OTL - Estadísticas',
+        title: 'nav.statistics',
         canActivate: [autorizacomAccessoGuard],       // Pode ir o usuario a esta ruta?
         canDeactivate: [peticomPendenteRequestGuard]  // Pode o usuario abandonar esta ruta? (formulario imcompleto, se já se obtiverom todos os dados, etc.)
       },
       /* { path: 'livros', title: 'OTL - livros'
         , loadComponent: () => import('./../app/pages/livros/listado-livros/listado-livros.component')  // Para carregar en diferido um único componhente
           .then(m => m.ListadoLivrosComponent) }, */
-      { path: 'graficos', title: 'OTL - Gráficos',
+      { path: 'graficos',
+        title: 'common.nothing',
         loadChildren: () => import('./../app/pages/graficos/anos-paginas-idiomas/anos-paginas-idiomas.component')
           .then(m => m.childRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'livros', title: 'OTL - livros',
-        loadChildren: () => import('./../app/pages/livros/listado-livros/listado-livros.component')
-          .then(m => m.childRoutes),
+        path: 'livros',
+        title: 'nav.books',
+        loadChildren: () => import('./pages/livros/livros.routes').then(m => m.livrosChildRoutes),
         canActivate: [autorizacomAccessoGuard],
         data: { precarregaDoComponhente: true } // para que se precarregue co primeira carrega da aplicaçom (nas outras por defecto está false)
       },
       {
-        path: 'autores', title: 'OTL - Autores',
-        loadChildren: () => import('./../app/pages/autores/listado-autores/listado-autores.component')
-          .then(m => m.childRoutes),
+        path: 'autores',
+        title: 'nav.authors',
+        loadChildren: () => import('./../app/pages/autores/autores.routes').then(m => m.autoresChildRoutes),
         canActivate: [autorizacomAccessoGuard],
         data: { precarregaDoComponhente: true }   // Todos os que tenham isto a true seram precarregados, no login ou na primeira
                                                   // página que se carregue, o que se precarrega é o chunk (o javaScript)
                                                   // para este caso pregarregase a página do listado, por tipos, e a de Autor
       },
-          {
-            path: 'autores/porNacionalidade',
-            title: 'Por Nacionalidade',
-            loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
-              .then(m => m.PorTiposComponent) // Standalone component
-          },
-          {
-            path: 'autores/porPais',
-            title: 'Por País',
-            loadComponent: () => import('./../app/pages/autores/listado-autores/por-tipos/por-tipos.component')
-              .then(m => m.PorTiposComponent) // Standalone component
-          },
       {
-        path: 'editoriais', title: 'OTL - Editoriais',
-        loadChildren: () => import('./../app/pages/editoriais/listado-editoriais/listado-editoriais.component')
-          .then(m => m.childRoutes),
+        path: 'editoriais',
+        title: 'nav.publishers',
+        loadChildren: () => import('./../app/pages/editoriais/editoriais.routes').then(m => m.editoriaisChildRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'generos', title: 'OTL - Géneros',
-        loadChildren: () => import('./../app/pages/generos/listado-generos/listado-generos.component')
-          .then(m => m.childRoutes),
+        path: 'generos',
+        title: 'nav.genres',
+        loadChildren: () => import('./../app/pages/generos/generos.routes').then(m => m.generosChildRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'bibliotecas', title: 'OTL - Bibliotecas',
-        loadChildren: () => import('./../app/pages/bibliotecas/listado-bibliotecas/listado-bibliotecas.component')
-          .then(m => m.childRoutes),
+        path: 'bibliotecas',
+        title: 'nav.libraries',
+        loadChildren: () => import('./../app/pages/bibliotecas/bibliotecas.routes').then(m => m.bibliotecasChildRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'colecons', title: 'OTL - Coleçons',
-        loadChildren: () => import('./../app/pages/colecons/listado-colecons/listado-colecons.component')
-          .then(m => m.childRoutes),
+        path: 'colecons',
+        title: 'nav.collections',
+        loadChildren: () => import('./../app/pages/colecons/colecons.routes').then(m => m.conleconsChildRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'estilos-literarios', title: 'OTL - Estilo Literario',
-        loadChildren: () => import('./../app/pages/estilos-literarios/listado-estilos-literarios/listado-estilos-literarios.component')
-          .then(m => m.childRoutes),
+        path: 'estilos-literarios',
+        title: 'nav.literaryStyles',
+        loadChildren: () => import('./../app/pages/estilos-literarios/estilos-literarios.routes').then(m => m.estilosLiterariosChildRoutes),
         canActivate: [autorizacomAccessoGuard]
       },
       {
-        path: 'usuario', title: 'Usuario',
+        path: 'usuario',
+        title: 'nav.user',
         component: UsuarioComponent,
         canActivate: [autorizacomAccessoGuard]
       },
