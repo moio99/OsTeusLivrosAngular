@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { BaseElementoComponent } from '@componhentesComuns';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elemento/html-compartilhado-reactive-forms.component';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-editorial',
@@ -17,7 +18,7 @@ import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elem
    ],
   templateUrl: './editorial.component.html',
   styleUrls: ['./editorial.component.scss'],
-  providers: [ {provide: 'OMeuServizoToken', useClass: EditoriaisService} ]
+  providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: EditoriaisService} ]
 })
 export class EditorialComponent extends BaseElementoComponent<Editorial, EditoriaisService> {
 

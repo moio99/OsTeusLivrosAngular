@@ -17,6 +17,7 @@ import { ListadoLivrosElementoComponent } from '../../../core/components/listado
 import { BaseElementoSignalsComponent } from '../../../core/components/base/elemento/base-elemento-signals.component';
 import { environment, environments } from '../../../../environments/environment';
 import { EstadosPagina, InformacomPeTipo } from '@enumerados';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-autor',
@@ -25,7 +26,7 @@ import { EstadosPagina, InformacomPeTipo } from '@enumerados';
     MatNativeDateModule, MatAutocompleteModule, AutorFormPresenterComponent, ListadoLivrosElementoComponent ],
   templateUrl: './autor.component.html',
   styleUrls: ['./autor.component.scss'],
-  providers: [{provide: 'OMeuServizoToken', useClass: AutoresService}, AutorFormStateService]
+  providers: [{provide: O_MEU_SERVIZO_TOKEN, useClass: AutoresService}, AutorFormStateService]
 })
 export class AutorComponent extends BaseElementoSignalsComponent<Autor, AutoresService> {
 

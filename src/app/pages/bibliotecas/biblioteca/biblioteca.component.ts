@@ -15,6 +15,7 @@ import { BibliotecaFormStateService } from './biblioteca-form-state.service';
 import { EstadosPagina } from '@enumerados';
 import { environment, environments } from '../../../../environments/environment';
 import { BaseElementoSignalsComponent } from '../../../core/components/base/elemento/base-elemento-signals.component';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-biblioteca',
@@ -23,7 +24,7 @@ import { BaseElementoSignalsComponent } from '../../../core/components/base/elem
     , MatDatepickerModule, MatNativeDateModule, BibliotecaFormPresenterComponent, ListadoLivrosElementoComponent],
   templateUrl: './biblioteca.component.html',
   styleUrls: ['./biblioteca.component.scss'],
-  providers: [ {provide: 'OMeuServizoToken', useClass: BibliotecasService}, BibliotecaFormStateService ]
+  providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: BibliotecasService}, BibliotecaFormStateService ]
 })
 export class BibliotecaComponent extends BaseElementoSignalsComponent<Biblioteca, BibliotecasService> {
 

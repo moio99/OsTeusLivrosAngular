@@ -1,4 +1,4 @@
-import { signal, inject } from '@angular/core';
+import { signal, inject, InjectionToken } from '@angular/core';
 import { Location } from '@angular/common';
 import { concatMap, first, tap } from 'rxjs/operators';
 import { environment, environments } from '../../../../../environments/environment';
@@ -10,6 +10,8 @@ import { DadosOutrosService } from '../../../services/flow/dados-outros.service'
 import { TranslocoService } from '@jsverse/transloco';
 import { EMPTY } from 'rxjs';
 import { DadosComplentarios, EstadosPagina, InformacomPeTipo } from '@enumerados';
+
+export const O_MEU_SERVIZO_TOKEN = new InjectionToken('OMeuServizoToken');
 
 export abstract class BaseGardarComponent<TElemento extends BaseElemento, TServico extends BaseApiService<TElemento>> {
 
@@ -31,8 +33,9 @@ export abstract class BaseGardarComponent<TElemento extends BaseElemento, TServi
   protected dadosOutrosService = inject(DadosOutrosService);
   protected translocoService = inject(TranslocoService);
 
-  // Para poder passar TServico dende os filhos
-  protected servicoElemento = inject<TServico>('OMeuServizoToken' as any);
+  // Para usar o TServico que é o servico de API de cada filho
+  // nos filhos:     providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: ColeconsService} ]
+  protected servicoElemento = inject<TServico>(O_MEU_SERVIZO_TOKEN);
 
   onSubmit(event: Event, tipo: DadosComplentarios) {
     if (!this.isFormValid()) return;

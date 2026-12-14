@@ -8,6 +8,7 @@ import { GenerosService, LivrosService} from '@servizosApi';
 import { BaseElementoComponent } from '@componhentesComuns';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elemento/html-compartilhado-reactive-forms.component';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-genero',
@@ -16,7 +17,7 @@ import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elem
     HtmlCompartilhadoRFComponent /* , MatDatepickerModule, MatNativeDateModule */],
   templateUrl: './genero.component.html',
   styleUrls: ['./genero.component.scss'],
-    providers: [ {provide: 'OMeuServizoToken', useClass: GenerosService} ]
+  providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: GenerosService} ]
 })
 export class GeneroComponent extends BaseElementoComponent<Genero, GenerosService> {
 

@@ -8,6 +8,7 @@ import { BaseElementoComponent } from '@componhentesComuns';
 import { EstiloLiterario, EstiloLiterarioForm } from '@interfaces';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elemento/html-compartilhado-reactive-forms.component';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-estilo-literario',
@@ -16,7 +17,7 @@ import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elem
     HtmlCompartilhadoRFComponent /* , MatDatepickerModule, MatNativeDateModule */],
   templateUrl: './estilo-literario.component.html',
   styleUrls: ['./estilo-literario.component.scss'],
-  providers: [ {provide: 'OMeuServizoToken', useClass: EstilosLiterariosService}, EstilosLiterariosService ]
+  providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: EstilosLiterariosService}, EstilosLiterariosService ]
 })
 export class EstiloLiterarioComponent extends BaseElementoComponent<EstiloLiterario, EstilosLiterariosService> {
 

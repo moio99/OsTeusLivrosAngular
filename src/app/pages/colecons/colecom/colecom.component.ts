@@ -8,6 +8,7 @@ import { ColeconsService, LivrosService } from '@servizosApi';
 import { BaseElementoComponent } from '@componhentesComuns';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elemento/html-compartilhado-reactive-forms.component';
+import { O_MEU_SERVIZO_TOKEN } from '../../../core/components/base/elemento/base-gardar.component';
 
 @Component({
   selector: 'omla-colecom',
@@ -16,7 +17,7 @@ import { HtmlCompartilhadoRFComponent } from '../../../core/components/base/elem
     HtmlCompartilhadoRFComponent ],
   templateUrl: './colecom.component.html',
   styleUrls: ['./colecom.component.scss'],
-  providers: [ {provide: 'OMeuServizoToken', useClass: ColeconsService} ]
+  providers: [ {provide: O_MEU_SERVIZO_TOKEN, useClass: ColeconsService} ]
 })
 export class ColecomComponent extends BaseElementoComponent<Colecom, ColeconsService> {
 
