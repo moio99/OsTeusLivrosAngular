@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Primer llibre de la sèrie",
-    "loading": "Carregant...", "scrollToLoadImage": "Desplaça't cap avall per carregar la imatge...", "loadingImage": "Carregant la imatge...", "imageLoadError": "No s'ha pogut carregar la imatge.", "name": "Nom", "books": "Llibres", "read": "Llegits",
+    "loading": "Carregant...", "scrollToLoadImage": "Desplaça't cap avall per carregar la imatge...", "loadingImage": "Carregant la imatge...", "imageLoadError": "No s'ha pogut carregar la imatge.", "name": "Nom", "books": "Llibres", "read": "Llegit",
     "title": "Títol", "originalTitle": "Títol original", "author": "Autor", "authors": "Autors",
     "genre": "Gènere", "genres": "Gèneres", "pages": "Pàgines", "rereads": "Relectures",
     "endReading": "Fi de lectura", "days": "Dies", "score": "Puntuació", "yes": "Sí", "no": "No",

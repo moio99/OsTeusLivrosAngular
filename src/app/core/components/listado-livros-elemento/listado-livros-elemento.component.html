@@ -19,10 +19,10 @@
       }
     </tr>
     @for (entrada of livros(); track entrada.id) {
-      <tr>
+      <tr class="separacom-td">
         <td (click)="navegarLivro.emit(entrada.id)" class="listado-accom">{{entrada.titulo}}</td>
         <td (click)="navegarLivro.emit(entrada.id)" class="listado-accom">{{entrada.tituloOriginal}}</td>
-        <td>{{ entrada.lido ? ('common.yes' | transloco) : ('common.no' | transloco) }}</td>
+        <td class="texto-td-centrado">{{ entrada.lido ? ('common.yes' | transloco) : ('common.no' | transloco) }}</td>
         @if (amosarAutor()) {
           <td (click)="navegarAutor.emit(entrada.idAutor)" class="listado-accom">{{entrada.nomeAutor}}</td>
         }

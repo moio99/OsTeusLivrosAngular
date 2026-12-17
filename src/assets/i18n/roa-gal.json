@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Premier livre de la série",
-    "list": "Liste", "loading": "En train de charger...", "scrollToLoadImage": "Faites défiler vers le bas pour charger l’image...", "loadingImage": "Chargement de l’image...", "imageLoadError": "Impossible de charger l’image.", "name": "Nom", "books": "Livres", "read": "Leus",
+    "list": "Liste", "loading": "En train de charger...", "scrollToLoadImage": "Faites défiler vers le bas pour charger l’image...", "loadingImage": "Chargement de l’image...", "imageLoadError": "Impossible de charger l’image.", "name": "Nom", "books": "Livres", "read": "Leu",
     "title": "Titre", "originalTitle": "Titre d'origine", "author": "Auteur", "authors": "Auteurs",
     "genre": "Genre", "genres": "Genres", "pages": "Pages", "rereads": "Relectures",
     "endReading": "Fin de lecture", "days": "Jours", "score": "Note", "yes": "Oui", "no": "Non",

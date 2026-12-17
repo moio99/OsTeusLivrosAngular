@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Primeiro livro da série",
-    "list": "Lista", "loading": "A carregar...", "scrollToLoadImage": "Desloque-se para baixo para carregar a imagem...", "loadingImage": "A carregar a imagem...", "imageLoadError": "Não foi possível carregar a imagem.", "name": "Nome", "books": "Livros", "read": "Lidos",
+    "list": "Lista", "loading": "A carregar...", "scrollToLoadImage": "Desloque-se para baixo para carregar a imagem...", "loadingImage": "A carregar a imagem...", "imageLoadError": "Não foi possível carregar a imagem.", "name": "Nome", "books": "Livros", "read": "Lido",
     "title": "Título", "originalTitle": "Título original", "author": "Autor", "authors": "Autores",
     "genre": "Género", "genres": "Géneros", "pages": "Páginas", "rereads": "Releituras",
     "endReading": "Fim da leitura", "days": "Dias", "score": "Pontuação", "yes": "Sim", "no": "Não",

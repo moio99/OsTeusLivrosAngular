@@ -4,6 +4,10 @@ h3 {
   margin-bottom: constantes.$separacom-pequena;
 }
 
+.texto-td-centrado {
+  text-align: center;
+}
+
 .separacom-spans-titulo {
   display: flex;
   gap: 5px;
@@ -37,6 +41,12 @@ h3 {
     border-radius: 50%;
     background-color: #413c97;
   }
+}
+
+.separacom-td > *:not(:last-child) {
+  // > *  para todos os filhos (td)
+  border-right: 1px solid white;
+  padding-right: 4px;
 }
 
 @media (max-width: 650px) {   // Actua com umha resoluçom por debaixo de 651px

@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Primo libro della serie",
-    "list": "Elenco",         "loading": "Caricamento...", "scrollToLoadImage": "Scorri verso il basso per caricare l'immagine...", "loadingImage": "Caricamento dell'immagine...", "imageLoadError": "Impossibile caricare l'immagine.", "name": "Nome", "books": "Libri", "read": "Letti",
+    "list": "Elenco",         "loading": "Caricamento...", "scrollToLoadImage": "Scorri verso il basso per caricare l'immagine...", "loadingImage": "Caricamento dell'immagine...", "imageLoadError": "Impossibile caricare l'immagine.", "name": "Nome", "books": "Libri", "read": "Letto",
     "title": "Titolo", "originalTitle": "Titolo originale", "author": "Autore", "authors": "Autori",
     "genre": "Genere", "genres": "Generi", "pages": "Pagine", "rereads": "Riletture",
     "endReading": "Fine lettura", "days": "Giorni", "score": "Valutazione", "yes": "Sì", "no": "No",

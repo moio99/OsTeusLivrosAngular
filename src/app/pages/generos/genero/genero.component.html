@@ -18,7 +18,7 @@
       <th>{{ 'common.author' | transloco }}</th>
     </tr>
     @for (entrada of this.livrosDoElemento(); track entrada.id) {
-      <tr class="listado-accom">
+      <tr class="listado-accom separacom-td">
         <td (click)="onIrPagina('/livros/livro', entrada.id, entrada.idRelectura)">{{entrada.titulo}}</td>
         <td (click)="onIrPagina('/livros/livro', entrada.id, entrada.idRelectura)">{{entrada.tituloOriginal}}</td>
         <td class="lista-com-comas">

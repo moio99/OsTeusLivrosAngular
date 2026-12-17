@@ -19,7 +19,7 @@
   },
   "common": {
     "firstInSeries": "Primer libro d'a serie",
-    "list": "Lista", "loading": "Cargando...", "scrollToLoadImage": "Desliza enta baixo ta cargar a imachen...", "loadingImage": "Cargando a imachen...", "imageLoadError": "No s'ha puesto cargar a imachen.", "name": "Nombre", "books": "Libros", "read": "Leitos",
+    "list": "Lista", "loading": "Cargando...", "scrollToLoadImage": "Desliza enta baixo ta cargar a imachen...", "loadingImage": "Cargando a imachen...", "imageLoadError": "No s'ha puesto cargar a imachen.", "name": "Nombre", "books": "Libros", "read": "Leito",
     "title": "Titol", "originalTitle": "Titol orichinal", "author": "Autor", "authors": "Autors",
     "genre": "Chenero", "genres": "Cheneros", "pages": "Pachinas", "rereads": "Relecturas",
     "endReading": "Fin de lectura", "days": "Dias", "score": "Puntuación", "yes": "Sí", "no": "No",
